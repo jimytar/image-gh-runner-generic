@@ -9,7 +9,7 @@ ARG DOCKER_COMPOSE_VERSION=5.8.1
 # renovate: datasource=github-releases depName=actions/runner extractVersion=^v(?<version>.*)$
 ARG RUNNER_VERSION=2.338.2
 # renovate: datasource=github-releases depName=actions/runner-container-hooks extractVersion=^v(?<version>.*)$
-ARG RUNNER_CONTAINER_HOOKS_VERSION=0.8.1
+ARG RUNNER_CONTAINER_HOOKS_VERSION=0.9.0
 # renovate: datasource=node-version depName=node
 ARG NODE=26.14.0
 # renovate: datasource=github-releases depName=renovatebot/renovate
