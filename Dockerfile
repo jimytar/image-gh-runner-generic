@@ -15,9 +15,9 @@ ARG NODE=26.14.0
 # renovate: datasource=github-releases depName=renovatebot/renovate
 ARG RENOVATE=45.18.1
 # renovate: datasource=github-releases depName=hashicorp/terraform extractVersion=^v(?<version>.*)$
-ARG TERRAFORM=1.17.2
+ARG TERRAFORM=1.17.3
 # renovate: datasource=github-releases depName=gruntwork-io/terragrunt extractVersion=^v(?<version>.*)$
-ARG TERRAGRUNT=1.2.3
+ARG TERRAGRUNT=1.2.4
 # renovate: datasource=github-releases depName=kubernetes/kubernetes extractVersion=^v(?<version>.*)$
 ARG KUBECTL=1.37.3
 # renovate: datasource=github-releases depName=asdf-vm/asdf extractVersion=^v(?<version>.*)$
