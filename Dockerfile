@@ -3,11 +3,11 @@ FROM debian:trixie-slim
 ENV DEBIAN_FRONTEND=noninteractive
 ARG USER=runner
 # renovate: datasource=deb depName=docker-ce-cli versioning=deb
-ARG DOCKER_VERSION=29.10.1
+ARG DOCKER_VERSION=29.10.2
 # renovate: datasource=deb depName=docker-compose-plugin versioning=deb
 ARG DOCKER_COMPOSE_VERSION=5.8.1
 # renovate: datasource=github-releases depName=actions/runner extractVersion=^v(?<version>.*)$
-ARG RUNNER_VERSION=2.338.2
+ARG RUNNER_VERSION=2.339.0
 # renovate: datasource=github-releases depName=actions/runner-container-hooks extractVersion=^v(?<version>.*)$
 ARG RUNNER_CONTAINER_HOOKS_VERSION=0.9.0
 # renovate: datasource=node-version depName=node
