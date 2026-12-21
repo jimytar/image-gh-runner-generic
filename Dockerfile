@@ -7,7 +7,7 @@ ARG USER=runner
 
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
-USER root
+USER 0
 
 # Every RUN after an ARG sees it as an env var, so a changed ARG invalidates the cache from that
 # point down. Each version ARG therefore sits right above the one RUN that uses it, rarest change
