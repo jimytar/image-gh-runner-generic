@@ -13,7 +13,7 @@ ARG RUNNER_CONTAINER_HOOKS_VERSION=0.9.1
 # renovate: datasource=node-version depName=node
 ARG NODE=26.15.1
 # renovate: datasource=github-releases depName=renovatebot/renovate
-ARG RENOVATE=45.35.0
+ARG RENOVATE=45.47.1
 # renovate: datasource=github-releases depName=hashicorp/terraform extractVersion=^v(?<version>.*)$
 ARG TERRAFORM=1.17.3
 # renovate: datasource=github-releases depName=gruntwork-io/terragrunt extractVersion=^v(?<version>.*)$
