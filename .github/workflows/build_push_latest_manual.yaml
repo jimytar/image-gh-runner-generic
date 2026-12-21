@@ -6,7 +6,7 @@ on:
   # the infrastructure repo. Batching into one weekly build gives one tag per
   # week regardless of how many PRs were merged.
   schedule:
-    # 00:00 UTC Monday, before the 02:00 Renovate run in this same repo.
+    # 00:00 UTC Monday, before this repo's Renovate window (Mon 05-07 Sofia, renovate CronJob).
     - cron: '0 0 * * 1'
   workflow_dispatch:
     inputs:

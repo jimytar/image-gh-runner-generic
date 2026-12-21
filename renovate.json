@@ -36,17 +36,7 @@
   ],
   "packageRules": [
     {
-      "description": "Docker CLI and Compose are apt pins, so the apt index is the source of truth - moby/moby releases are only a proxy and provably miss shipped versions (28.4.0, 28.5.0-28.5.2 have no moby tag at all) while adding RCs. NOTE: suite=trixie must be bumped in step with the FROM line in the Dockerfile. extractVersion strips the epoch and Debian revision (5:29.8.0-1~debian.13~trixie -> 29.8.0); the epoch group is optional because docker-ce-cli has one and docker-compose-plugin does not.",
-      "matchDatasources": [
-        "deb"
-      ],
-      "registryUrls": [
-        "https://download.docker.com/linux/debian?suite=trixie&components=stable&binaryArch=amd64"
-      ],
-      "extractVersion": "^(?:\\d+:)?(?<version>[^-]+)"
-    },
-    {
-      "description": "Renovate itself needs Node >= 24, so keep the runner's Node on a current LTS line",
+      "description": "Node.js stays on the current release line (asdf, nodejs plugin)",
       "matchDatasources": [
         "node-version"
       ],
@@ -68,12 +58,11 @@
     },
     {
       "matchPackageNames": [
-        "docker-ce-cli",
-        "docker-compose-plugin",
-        "actions/runner",
-        "actions/runner-container-hooks"
+        "ghcr.io/actions/actions-runner",
+        "docker/compose"
       ],
-      "groupName": "Docker & GitHub Runner"
+      "groupName": "Docker & GitHub Runner",
+      "description": "The base image tag is the actions/runner version; it also carries the Docker CLI, buildx and the k8s container hooks"
     },
     {
       "description": "Major bumps of the toolchain change build behaviour - always review by hand. Scoped to the managers that actually change the image: the commitBody is load-bearing, because the release workflow's tag action substring-matches the commit log for MAJOR_STRING_TOKEN='BREAKING CHANGE:'. Left unscoped it would also catch github-actions majors, cutting a major IMAGE release for a CI-only change.",
@@ -101,7 +90,7 @@
       "commitMessagePrefix": "ci:"
     },
     {
-      "description": "Base image majors (debian) are a deliberate decision, not a routine bump",
+      "description": "Base image majors (actions-runner) are a deliberate decision, not a routine bump",
       "matchManagers": [
         "dockerfile"
       ],
