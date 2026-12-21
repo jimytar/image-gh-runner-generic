@@ -6,6 +6,8 @@
     ":dependencyDashboard"
   ],
   "timezone": "Europe/Sofia",
+  "description": "Renovate runs hourly from the renovate CronJob (deployments infra/renovate). This repo keeps its weekly batch on purpose: branches/PRs only Monday 05-07 Sofia, after the Monday 00:00 UTC build has released the week's merged PRs as one tag.",
+  "schedule": ["* 5-7 * * 1"],
   "labels": [
     "dependencies",
     "renovate"

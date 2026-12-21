@@ -1,12 +1,9 @@
 name: Renovate
 
 on:
-  schedule:
-    # 02:00 UTC Monday, deliberately after the 00:00 build so the week's merged
-    # PRs are released as one tag before Renovate opens the next batch.
-    # This cron is the only scheduler - renovate.json carries no `schedule`,
-    # which would otherwise drift against it across DST.
-    - cron: '0 2 * * 1'
+  # Scheduled runs moved to the renovate CronJob on simitli (deployments infra/renovate,
+  # hourly, 2026-12-21). Kept as a manual fallback only; don't run it while a CronJob
+  # run is active (both would push the same branches).
   workflow_dispatch:
     inputs:
       logLevel:
