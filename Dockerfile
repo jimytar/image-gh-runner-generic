@@ -52,7 +52,7 @@ WORKDIR /home/${USER}
 ENV PATH="/home/${USER}/.asdf/shims:/usr/local/bin:${PATH}"
 
 # renovate: datasource=node-version depName=node
-ARG NODE=26.15.0
+ARG NODE=26.15.1
 RUN asdf plugin add nodejs \
     && asdf install nodejs ${NODE} \
     && asdf set -u nodejs ${NODE}
@@ -76,7 +76,7 @@ RUN asdf plugin add helm \
     && asdf set -u helm ${HELM}
 
 # renovate: datasource=github-releases depName=kubernetes/kubernetes extractVersion=^v(?<version>.*)$
-ARG KUBECTL=1.37.4
+ARG KUBECTL=1.38.0
 RUN asdf plugin add kubectl \
     && asdf install kubectl ${KUBECTL} \
     && asdf set -u kubectl ${KUBECTL}
