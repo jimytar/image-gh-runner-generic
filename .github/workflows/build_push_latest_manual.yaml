@@ -103,6 +103,10 @@ jobs:
           vuln-type: 'os,library'
           severity: 'CRITICAL'
           timeout: '15m'
+          # CVEs only: secret scanning takes most of the scan time on the 1-CPU runner.
+          scanners: 'vuln'
+          # The builds are a week apart, so the cached database is always outdated and gets downloaded again.
+          cache: 'false'
         continue-on-error: true
 
       - name: Bump version and push tag
