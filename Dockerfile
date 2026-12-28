@@ -33,7 +33,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
 # renovate: datasource=github-releases depName=asdf-vm/asdf extractVersion=^v(?<version>.*)$
-ARG ASDF=0.20.2
+ARG ASDF=0.20.3
 RUN curl -fL https://github.com/asdf-vm/asdf/releases/download/v${ASDF}/asdf-v${ASDF}-linux-amd64.tar.gz \
     | tar -xz -C /usr/local/bin \
     && chmod +x /usr/local/bin/asdf
